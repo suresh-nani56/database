@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Display All Accounts</title>
+</head>
+
+<body class="display-body">
+    <style>
+        .display-body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #e6d5ff;
+            margin: 0;
+        }
+
+        .display-box {
+            background: white;
+            width: 600px;
+            margin: 30px auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .display-box h1 {
+            color: #5a010a;
+            font-size: 24px;
+        }
+
+        .display-box h2 {
+            color: #891c01;
+        }
+
+        .display-box button {
+            padding: 11px 30px;
+            background: #01600e;
+            color: rgb(90, 3, 74);
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .display-box button:hover {
+            background: #015961;
+        }
+
+        #searchBox {
+            padding: 10px;
+            width: 90%;
+            margin-top: 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        #searchBox:focus {
+            border-color: #6a1b9a;
+            outline: none;
+        }
+
+        #count {
+            font-weight: bold;
+            color: #333;
+        }
+
+        #accTable {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        #accTable th {
+            background: #6a1b9a;
+            color: white;
+            padding: 12px;
+        }
+
+        #accTable td {
+            border: 1px solid #ddd;
+            padding: 10px;
+        }
+
+        #accTable tr:nth-child(even) {
+            background: #f3e8ff;
+        }
+
+        #accTable tr:hover {
+            background: #e1bee7;
+        }
+
+        .display-box a {
+            color: #030a6e;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .msg {
+            color: green;
+            font-weight: bold;
+        }
+
+        #noResult {
+            display: none;
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+    <script>
+        function searchTable() {
+            let input = document.getElementById("searchBox").value.toLowerCase();
+            let table = document.getElementById("accTable");
+            if (!table) return;
+            let rows = table.getElementsByTagName("tr");
+            let found = 0;
+
+            for (let i = 1; i < rows.length; i++) {
+                let accNo = rows[i].cells[0].innerText.toLowerCase();
+                let name = rows[i].cells[1].innerText.toLowerCase();
+
+                if (accNo.includes(input) || name.includes(input)) {
+                    rows[i].style.display = "";
+                    found++;
+                } else {
+                    rows[i].style.display = "none";
+                }
+            }
+
+            if (found == 0) {
+                document.getElementById("noResult").style.display = "block";
+            } else {
+                document.getElementById("noResult").style.display = "none";
+            }
+
+            document.getElementById("count").innerText = "Showing: " + found + " Accounts";
+        }
+    </script>
+
+    <div class="display-box">
+        <h1>=== SURESH BANK ===</h1>
+        <h2>Display All Accounts</h2>
+        <p class="msg">{{ result }}</p>
+
+        <form action="/displayall" method="POST">
+            <button>Show All Accounts</button>
+        </form>
+
+        {% if accounts %}
+
+        <input type="text" id="searchBox" onkeyup="searchTable()" placeholder="Search by Account No or Name...">
+        <p id="count">Showing: {{ accounts|length }} Accounts</p>
+        <p id="noResult">No Accounts Found!</p>
+
+        <table id="accTable">
+            <tr>
+                <th>Acc No</th>
+                <th>Name</th>
+                <th>Balance</th>
+            </tr>
+            {% for a in accounts %}
+            <tr>
+                <td>{{ a[0] }}</td>
+                <td>{{ a[1] }}</td>
+                <td>{{ a[2] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% endif %}
+
+        <br>
+        <a href="/">Back to Home</a>
+    </div>
+</body>
+
+</html>

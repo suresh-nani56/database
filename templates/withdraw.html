@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Withdraw</title>
+</head>
+
+<body>
+    <style>
+        .withdraw-body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #f8d7da;
+            margin: 0;
+        }
+
+        .withdraw-box {
+            background: rgb(241, 233, 233);
+            width: 400px;
+            margin: 50px auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .withdraw-box h1 {
+            color: #bd0221;
+        }
+
+        .withdraw-box label {
+            display: block;
+            text-align: left;
+            margin-left: 12px;
+            margin-top: 12px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .withdraw-box input {
+            padding: 10px;
+            margin: 5px;
+            width: 90%;
+            border: 1px solid #e3b9b9;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .withdraw-box input:focus {
+            border-color: #036f1c;
+            outline: none;
+        }
+
+        .withdraw-box button {
+            padding: 11px 30px;
+            margin-top: 15px;
+            background: #027819;
+            color: hsl(0, 0%, 100%);
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .withdraw-box button:hover {
+            background: #922b21;
+        }
+
+        .withdraw-box a {
+            color: #0a059b;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .msg {
+            color: green;
+            font-weight: bold;
+            font-size: 16px;
+        }
+    </style>
+    <script>
+        function validateWithdraw() {
+            let acc = document.getElementById("acc_no").value;
+            let amt = document.getElementById("amount").value;
+
+            if (acc == "" || amt == "") {
+                alert("Please fill all fields!");
+                return false;
+            }
+            if (acc <= 0) {
+                alert("Account Number must be greater than 0!");
+                return false;
+            }
+            if (amt <= 0) {
+                alert("Withdrawal Amount must be greater than 0!");
+                return false;
+            }
+            if (amt < 100) {
+                alert("Minimum Withdrawal Amount is 100!");
+                return false;
+            }
+            if (amt > 50000) {
+                alert("Maximum Withdrawal Limit is 50000 per transaction!");
+                return false;
+            }
+            let confirmWithdraw = confirm("Withdraw Rs." + amt + " from Account " + acc + " ?");
+            if (!confirmWithdraw) {
+                return false;
+            }
+            return true;
+        }
+    </script>
+    <div class="withdraw-body">
+        <div class="box withdraw-box">
+            <h1>Withdraw Amount</h1>
+            <p id="msg" class="msg"></p>
+
+            <form action="/withdraw" method="POST" onsubmit="return validateWithdraw()">
+
+                <label><I>Account Number</I></label>
+                <input id="acc_no" type="number" name="acc_no" placeholder="Enter Account Number" required><br>
+
+                <label><i>Withdrawal Amount</i></label>
+                <input id="amount" type="number" name="amount" step="0.01" placeholder="Enter Withdrawal Amount"
+                    required><br>
+
+                <button type="submit">Withdraw</button>
+            </form>
+
+            <br>
+            <a href="/">Back to Home</a> | <a href="/blnsenqry">Check Balance</a>
+        </div>
+    </div>
+</body>
+
+</html>

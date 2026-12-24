@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Login</title>
+    <style>
+        h1 {
+            color: rgb(96, 2, 2);
+        }
+
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: linear-gradient(135deg, #9ac6eb, #b98cd6);
+            margin: 0;
+            padding: 20px
+        }
+
+        .box {
+            background: rgb(216, 232, 213);
+            width: 420px;
+            margin: 30px auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3)
+        }
+
+        input {
+            padding: 11px;
+            width: 90%;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            margin-left: 12px;
+            margin-top: 10px;
+            font-weight: bold;
+            color: #333;
+        }
+
+
+        button {
+            padding: 12px 35px;
+            background: #017e09;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer
+        }
+
+        .msg {
+            color: green;
+            font-weight: bold
+        }
+
+        a {
+            color: #19035e;
+            font-weight: bold;
+            text-decoration: none
+        }
+    </style>
+</head>
+
+<body>
+    <script>
+        function validateRegister() {
+            let name = document.getElementById("name").value;
+            let pass = document.getElementById("password").value;
+
+            if (name.length < 3) {
+                alert("Name must be at least 3 characters!");
+                return false;
+            }
+            if (pass.length < 6) {
+                alert("Password must be at least 6 characters!");
+                return false;
+            }
+            if (pass !== cpass) {
+                alert("Password and Confirm Password do not match!");
+                return false;
+            }
+            alert(" Successful! Welcome " + name);
+            return true;
+        }
+
+        function showPassword() {
+            let p1 = document.getElementById("password");
+            let p2 = document.getElementById("cpassword");
+            if (document.getElementById("showPass").checked) {
+                p1.type = "text";
+                p2.type = "text";
+            } else {
+                p1.type = "password";
+                p2.type = "password";
+            }
+        }
+    </script>
+    <div class="box">
+        <h1> Login</h1>
+        <p class="msg"></p>
+        <form action="/login" method="POST">
+
+            <label><i>User_Name</i></label>
+            <input id="name" name="name" type="text" placeholder="Enter Your Name" required><br>
+
+            <label><i>Password</i></label>
+            <input id="password" name="password" type="password" placeholder="Enter Password" required><br>
+
+            <label style="font-size:14px; font-weight:normal;">
+                <input id="showPass" type="checkbox" onclick="showPassword()" style="width:auto;"> Show Password
+            </label><br>
+            <button>Login</button>
+        </form>
+        <br>
+        New User? <a href="/registration">Register Here</a> | <a href="/">Back to Home</a>
+    </div>
+</body>
+
+</html>

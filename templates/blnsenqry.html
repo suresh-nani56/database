@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Balance Enquiry - SURESH BANK</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #d6e8c8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .box {
+            background: white;
+            width: 450px;
+            margin: 30px auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        h1 {
+            color: #6b1a1a;
+        }
+
+        input {
+            padding: 11px;
+            width: 90%;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button {
+            padding: 12px 30px;
+            background: #2e7d32;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .msg {
+            color: green;
+            font-weight: bold;
+        }
+
+        .result-card {
+            background: #e8f5e9;
+            border: 2px solid #2e7d32;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        .result-card table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .result-card th {
+            background: #2e7d32;
+            color: white;
+            padding: 10px;
+        }
+
+        .result-card td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            font-weight: bold;
+        }
+
+        a {
+            color: #1a237e;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+    <script>
+        function validateBalance() {
+            let acc = document.getElementById("acc_no").value;
+            if (acc == "" || acc <= 0) {
+                alert("Please Enter Valid Account Number!");
+                return false;
+            }
+            return true;
+        }
+    </script>
+</head>
+
+<body>
+    <div class="box">
+        <h1>Balance Enquiry</h1>
+        <p class="msg">{{ result }}</p>
+
+        <form action="/blnsenqry" method="POST" onsubmit="return validateBalance()">
+            <label><b>Account Number</b></label><br>
+            <input id="acc_no" type="number" name="acc_no" placeholder="Enter Account Number" required><br>
+            <button type="submit">Check Balance</button>
+        </form>
+
+
+        {% if account %}
+        <div class="result-card">
+            <h2>Account Details</h2>
+            <table>
+                <tr>
+                    <th>Acc No</th>
+                    <th>Name</th>
+                    <th>Balance</th>
+                </tr>
+                <tr>
+                    <td>{{ account[0] }}</td>
+                    <td>{{ account[1] }}</td>
+                    <td>{{ account[2] }}</td>
+                </tr>
+            </table>
+        </div>
+        {% endif %}
+
+        <br>
+        <a href="/">Back to Home</a>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>SURESH BANK</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a237e, #6a1b9a, #ff6f00);
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .main-frame {
+            background: white;
+            width: 100%;
+            max-width: 750px;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            border: 5px solid #FFD700;
+        }
+
+        .header {
+            background: linear-gradient(90deg, #0d47a1, #1565c0, #6a1b9a);
+            color: white;
+            padding: 30px 20px 20px;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 60px;
+            background: white;
+            width: 90px;
+            height: 90px;
+            line-height: 90px;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .header h1 {
+            font-size: 34px;
+            letter-spacing: 2px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        .msg {
+            color: #FFEB3B;
+            font-weight: bold;
+            margin-top: 10px;
+            font-size: 17px;
+        }
+
+        .menu {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            padding: 25px;
+            background: #f3e8ff;
+        }
+
+        .card {
+            text-decoration: none;
+            color: white;
+            padding: 20px 10px;
+            border-radius: 15px;
+            text-align: center;
+            transition: 0.2s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: block;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+        }
+
+        .card .icon {
+            font-size: 38px;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .card .title {
+            font-size: 17px;
+            font-weight: bold;
+            display: block;
+        }
+
+        .card .sub {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .c1 {
+            background: linear-gradient(135deg, #FF5722, #FF9800);
+        }
+
+        .c2 {
+            background: linear-gradient(135deg, #2196F3, #00BCD4);
+        }
+
+        .c3 {
+            background: linear-gradient(135deg, #4CAF50, #8BC34A);
+        }
+
+        .c4 {
+            background: linear-gradient(135deg, #E91E63, #FF4081);
+        }
+
+        .c5 {
+            background: linear-gradient(135deg, #FF9800, #FFC107);
+            color: #333;
+        }
+
+        .c6 {
+            background: linear-gradient(135deg, #9C27B0, #673AB7);
+        }
+
+        .c7 {
+            background: linear-gradient(135deg, #009688, #00BCD4);
+            grid-column: span 2;
+        }
+
+        .footer {
+            background: #1a237e;
+            color: white;
+            text-align: center;
+            padding: 12px;
+            font-size: 13px;
+        }
+
+        .footer b {
+            color: #FFD700;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main-frame">
+
+        <div class="header">
+            <div class="logo">🏦</div>
+            <h1>=== SURESH BANK ===</h1>
+            <p>💰 Safe • Fast • Trusted Banking 💰</p>
+            <p class="msg">{{ result }}</p>
+        </div>
+
+        <div class="menu">
+            <a class="card c1" href="/registration">
+                <span class="icon">📝</span>
+                <span class="title">Registration</span>
+                <span class="sub">New User Sign Up</span>
+            </a>
+
+            <a class="card c2" href="/login">
+                <span class="icon">🔐</span>
+                <span class="title">Login</span>
+                <span class="sub">Admin Login</span>
+            </a>
+
+            <a class="card c3" href="/createacc">
+                <span class="icon">👤➕</span>
+                <span class="title">Create Account</span>
+                <span class="sub">Open New Account</span>
+            </a>
+
+            <a class="card c4" href="/deposit">
+                <span class="icon">💵</span>
+                <span class="title">Deposit</span>
+                <span class="sub">Add Money</span>
+            </a>
+
+            <a class="card c5" href="/withdraw">
+                <span class="icon">💸</span>
+                <span class="title">Withdraw</span>
+                <span class="sub">Take Money</span>
+            </a>
+
+            <a class="card c6" href="/blnsenqry">
+                <span class="icon">🔍💰</span>
+                <span class="title">Balance Enquiry</span>
+                <span class="sub">Check Balance</span>
+            </a>
+
+            <a class="card c7" href="/displayall">
+                <span class="icon">📋</span>
+                <span class="title">Display All Accounts</span>
+                <span class="sub">View All Customers - Search Available</span>
+            </a>
+        </div>
+
+        <div class="footer">
+            © 2026 <b>SURESH BANK</b> | Mellacheruvu, Telangana | 📞 +91 9381550311
+        </div>
+    </div>
+
+</body>
+
+</html>

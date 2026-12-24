@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Create Account</title>
+</head>
+
+<body>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e4c8ec;
+            margin: 0;
+            text-align: center;
+        }
+
+        .container {
+            width: 500px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #060e81;
+            margin-top: 30px;
+        }
+
+        .box {
+            background: rgb(239, 243, 200);
+            padding: 25px;
+            margin-top: 20px;
+            border-radius: 12px;
+            box-shadow: 0 0 15px #b0acac;
+        }
+
+        .box h2 {
+            color: #a11b03;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            margin-left: 10px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input {
+            padding: 10px;
+            width: 92%;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            border-color: #0310a4;
+            outline: none;
+        }
+
+        button {
+            padding: 12px 30px;
+            background: #035f2c;
+            color: rgb(236, 230, 230);
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #3c3cce;
+        }
+
+        .msg {
+            color: green;
+            font-weight: bold;
+        }
+
+        a {
+            color: #040497;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+    <script>
+        function validateForm() {
+            let acc = document.getElementById("acc_no").value;
+            let name = document.getElementById("name").value;
+            let bal = document.getElementById("balance").value;
+
+            if (acc == "" || name == "" || bal == "") {
+                alert("Please fill all fields!");
+                return false;
+            }
+            if (acc <= 0) {
+                alert("Account Number must be greater than 0!");
+                return false;
+            }
+            if (bal < 500) {
+                alert("Minimum Initial Deposit is 500!");
+                return false;
+            }
+            alert("Creating Account... Please Wait");
+            return true;
+        }
+    </script>
+    <div class="container">
+        <h1>SURESH BANK </h1>
+
+        <div class="box">
+            <h2>Create Account</h2>
+            <p class="msg"></p>
+
+            <form action="/createacc" method="POST" onsubmit="return validateForm()">
+
+                <label><i>Account Number</i></label>
+                <input id="acc_no" name="acc_no" type="number" placeholder="Enter Account Number" required><br><br>
+
+                <label><i>Customer Name</i></label>
+                <input id="name" name="name" type="text" placeholder="Enter Customer Name" required><br><br>
+
+                <label><i>Initial Deposit Amount</i></label>
+                <input id="balance" name="balance" type="number" placeholder="Enter Initial Deposit Amount"
+                    required><br><br>
+
+                <button type="submit">Create Account</button>
+            </form>
+            <br>
+            <a href="/">Back to Home</a> | <a href="/deposit">deposit balance</a>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Deposit</title>
+</head>
+
+<body>
+    <style>
+        .deposit-body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #a8e6cf;
+            margin: 0;
+        }
+
+        .deposit-box {
+            background: rgb(236, 199, 231);
+            width: 400px;
+            margin: 50px auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .deposit-box h1 {
+            color: #7b0202;
+        }
+
+        .deposit-box label {
+            display: block;
+            text-align: left;
+            margin-left: 12px;
+            margin-top: 12px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .deposit-box input {
+            padding: 10px;
+            margin: 5px;
+            width: 90%;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .deposit-box input:focus {
+            border-color: #00875a;
+            outline: none;
+        }
+
+        .deposit-box button {
+            padding: 11px 30px;
+            margin-top: 15px;
+            background: #00875a;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .deposit-box button:hover {
+            background: #626203;
+        }
+
+        .deposit-box a {
+            color: #02198e;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .msg {
+            color: green;
+            font-weight: bold;
+            font-size: 16px;
+        }
+    </style>
+    <script>
+        function validateDeposit() {
+            let acc = document.getElementById("acc_no").value;
+            let amt = document.getElementById("amount").value;
+
+            if (acc == "" || amt == "") {
+                alert("Please fill all fields!");
+                return false;
+            }
+            if (acc <= 0) {
+                alert("Account Number must be greater than 0!");
+                return false;
+            }
+            if (amt <= 0) {
+                alert("Deposit Amount must be greater than 0!");
+                return false;
+            }
+            if (amt < 100) {
+                alert("Minimum Deposit Amount is 100!");
+                return false;
+            }
+            let confirmDeposit = confirm("Deposit Rs." + amt + " to Account " + acc + " ?");
+            if (!confirmDeposit) {
+                return false;
+            }
+            return true;
+        }
+    </script>
+    <div class="deposit-body">
+        <div class="box deposit-box">
+            <h1>Deposit Amount</h1>
+
+            <p id="msg" class="msg"></p>
+
+            <form action="/deposit" method="POST" onsubmit="return validateDeposit()">
+
+                <label><i>Account Number</i></label>
+                <input id="acc_no" type="number" name="acc_no" placeholder="Enter Account Number" required><br>
+
+                <label><i>Deposit Amount</i></label>
+                <input id="amount" type="number" name="amount" step="0.01" placeholder="Enter Deposit Amount"
+                    required><br>
+
+                <button type="submit">Deposit</button>
+            </form>
+
+            <br>
+            <a href="/">Back to Home</a> | <a href="/blnsenqry">Check Balance</a>
+        </div>
+    </div>
+</body>
+
+</html>

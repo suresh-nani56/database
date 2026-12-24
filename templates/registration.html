@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Registration</title>
+</head>
+
+<body>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #e2efed;
+            margin: 0;
+        }
+
+        .box {
+            background: rgb(188, 226, 175);
+            width: 400px;
+            margin: 50px auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: rgb(125, 2, 2);
+            margin-bottom: 10px;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            margin-left: 12px;
+            margin-top: 10px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input {
+            padding: 10px;
+            margin: 5px;
+            width: 90%;
+            border: 1px solid #fff;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            border-color: brown;
+            outline: none;
+        }
+
+        button {
+            padding: 11px 30px;
+            margin-top: 15px;
+            background: #016e43;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .msg {
+            color: green;
+            font-weight: bold;
+            font-size: 17px;
+        }
+
+        a {
+            color: rgb(47, 3, 94);
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+    <script>
+        function validateRegister() {
+            let name = document.getElementById("name").value;
+            let pass = document.getElementById("password").value;
+            let cpass = document.getElementById("cpassword").value;
+
+            if (name.length < 3) {
+                alert("Name must be at least 3 characters!");
+                return false;
+            }
+            if (pass.length < 6) {
+                alert("Password must be at least 6 characters!");
+                return false;
+            }
+            if (pass !== cpass) {
+                alert("Password and Confirm Password do not match!");
+                return false;
+            }
+            alert("Registration Successful! Welcome " + name);
+            return true;
+        }
+
+        function showPassword() {
+            let p1 = document.getElementById("password");
+            let p2 = document.getElementById("cpassword");
+            if (document.getElementById("showPass").checked) {
+                p1.type = "text";
+                p2.type = "text";
+            } else {
+                p1.type = "password";
+                p2.type = "password";
+            }
+        }
+    </script>
+    <div class="box">
+        <h1>Registration</h1>
+
+        <p id="msg" class="msg"></p>
+
+        <form action="/registration" method="POST" onsubmit="return validateRegister()">
+
+            <label><i>User_Name</i></label>
+            <input id="name" name="name" type="text" placeholder="Enter Your Name" required><br>
+
+            <label><i>email</i></label>
+            <input type="email" name="email" placeholder="enter email required"><br>
+
+            <label><i>Password</i></label>
+            <input id="password" name="password" type="password" placeholder="Enter Password" required><br>
+
+            <label><i>Confirm Password</i></label>
+            <input id="cpassword" name="cpassword" type="password" placeholder="Confirm Password" required><br>
+
+            <label style="font-size:14px; font-weight:normal;">
+                <input id="showPass" type="checkbox" onclick="showPassword()" style="width:auto;"> Show Password
+            </label><br>
+
+            <button type="submit">Register</button>
+        </form>
+        <br>
+        <a href="/">Back to Home</a> | <a href="/login">Already Registered? Login</a>
+    </div>
+</body>
+
+</html>
