@@ -17,7 +17,7 @@ try:
     cur = db.cursor()
     cur.execute("CREATE TABLE IF NOT EXISTS accounts (acc_no INT PRIMARY KEY, name VARCHAR(50), balance FLOAT)")
   
-    cur.execute("CREATE TABLE users (name VARCHAR(50), email VARCHAR(100) PRIMARY KEY, password VARCHAR(100))")
+    cur.execute("CREATE TABLE IF NOT EXISTS users (name VARCHAR(50), email VARCHAR(100) PRIMARY KEY, password VARCHAR(100))")
     db.commit()
     db.close()
 except Exception as e:
@@ -165,4 +165,4 @@ def displayall():
     return render_template("dipsplayall.html", result="No Accounts Found!", accounts=None)
 
 if __name__ == "__main__":
-    app.run(debug=True, host="127.0.0.1", port=8000)
+    app.run(debug=True, host="127.0.0.1", port=5000)
