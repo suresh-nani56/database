@@ -1,16 +1,18 @@
 from flask import Flask, render_template, request
 import mysql.connector
-
+import os
 app = Flask(__name__)
-db="bank.db"
+
 
 def get_db():
     return mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="suresh143",
-        database="bank",
-        port=3306
+        host=os.environ.get("DB_HOST", "gateway01.ap-northeast-1.prod.aws.tidbcloud.com"),
+        user=os.environ.get("DB_USER","edMUcgUpeboAuTR.root"),
+        password=os.environ.get("DB_PASSWORD"),
+        database=os.environ.get("DB_NAME", "bank"),
+        port=int(os.environ.get("DB_PORT", 4000)),
+        ssl_verify_cert=False,
+        ssl_verify_identity=False
     )
 try:
     db = get_db()
