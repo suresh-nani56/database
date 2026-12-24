@@ -163,8 +163,8 @@ def displayall():
     rows = cur.fetchall()
     db.close()
     if rows:
-        return render_template("dipsplayall.html", result="All Accounts Displayed!", accounts=rows)
-    return render_template("dipsplayall.html", result="No Accounts Found!", accounts=None)
+        return render_template("displayall.html", result="All Accounts Displayed!", accounts=rows)
+    return render_template("displayall.html", result="No Accounts Found!", accounts=None)
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
